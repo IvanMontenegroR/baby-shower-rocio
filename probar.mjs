@@ -5,7 +5,7 @@ import { writeFileSync, mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 const [,, out, modo = "desk"] = process.argv;
 mkdirSync(out, { recursive: true });
-const url = new URL("./index.html", import.meta.url).href;
+const url = process.env.URL_PRUEBA || new URL("./index.html", import.meta.url).href;   // URL_PRUEBA=https://… para probar la publicada
 const puerto = 9333 + Math.floor(Math.random() * 500);
 const chrome = spawn("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
   ["--headless=new", "--disable-gpu", "--hide-scrollbars", `--remote-debugging-port=${puerto}`, `--user-data-dir=${out}/chrome-cdp`, "--window-size=1280,760", "about:blank"], { stdio: "ignore" });
